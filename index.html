@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kababa 💖 Be My Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+}
+
+/* Roses background */
+body::before {
+    content: "🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹";
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.2;
+    animation: floatRoses 20s linear infinite;
+}
+
+@keyframes floatRoses {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-100vh); }
+}
+
+.card {
+    background: #fff0f5;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+    width: 360px;
+    z-index: 2;
+}
+
+h1 {
+    color: #ff4d88;
+}
+
+.message {
+    color: #ff6fa5;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Photo */
+.photo {
+    width: 120px;
+    border-radius: 20px;
+    opacity: 0;
+    animation: fadeIn 4s forwards;
+    margin: 10px auto;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: #ff4d88;
+    color: white;
+}
+
+#no {
+    background: #ffd6e8;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>💘 Kababa 💘</h1>
+
+    <img src="saida.jpg" class="photo" alt="Saida">
+
+    <div class="message">
+        Saida, my Kababa, from the moment you entered my life, everything around me
+        started to feel more beautiful and more meaningful. Your smile has a way of
+        calming my heart, and your presence makes even the simplest moments feel special.
+        I admire the way you are, the way you think, and the warmth you bring into my
+        life. You inspire me to be better every day, without even trying. When I imagine
+        happiness, I see you in it. My feelings for you are honest, deep, and full of care.
+        I’m truly grateful for you, and I would love nothing more than to call you my
+        Valentine.
+    </div>
+
+    <p style="color:#ff4d88;">Will you be my Valentine? 💕</p>
+
+    <button id="yes" onclick="yesClicked()">Yes 💖</button>
+    <button id="no" onclick="noClicked()">No 😈</button>
+
+    <p style="margin-top:15px;color:#ff6fa5;">— Yours, Sam 💌</p>
+</div>
+
+<script>
+// No button NEVER works
+function noClicked() {
+    alert("Nice try 😈 but my heart already chose you 💖");
+}
+
+// Yes fireworks
+function yesClicked() {
+    document.body.innerHTML = `
+        <h1 style="color:#ff4d88;text-align:center;">
+        🎆 YAYYYY KABABA 🎆<br>
+        You made Sam the happiest person ever 💖
+        </h1>
+    `;
+    setInterval(createFirework, 200);
+}
+
+// Hearts floating
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+// Fireworks
+function createFirework() {
+    const fire = document.createElement("div");
+    fire.innerHTML = "🎆";
+    fire.style.position = "absolute";
+    fire.style.left = Math.random() * window.innerWidth + "px";
+    fire.style.top = Math.random() * window.innerHeight + "px";
+    fire.style.fontSize = "30px";
+    document.body.appendChild(fire);
+    setTimeout(() => fire.remove(), 1000);
+}
+</script>
+
+</body>
+</html>
